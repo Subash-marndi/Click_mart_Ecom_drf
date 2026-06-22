@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,10 +21,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ktcfv^43eq+*$27stg_-7s90%!t033r*0x337_qfv*1)#-s%5i'
+SECRET_KEY = config("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = config("DEBUG" , default = False ,cast = bool)
 
 ALLOWED_HOSTS = []
 
@@ -81,11 +82,11 @@ WSGI_APPLICATION = 'clickmart_main.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'Clickmart_db_02',
-        'USER':'postgres',
-        'PASSWORD':'Subash@5982',
-        'HOST':'localhost',
-        'PORT':'5432',
+        'NAME': config("DB_NAME"),
+        'USER':  config("DB_USER"),
+        'PASSWORD':  config("DB_PASSWORD"),
+        'HOST':  config("DB_HOST"),
+        'PORT':  config("DB_PORT"),
     }
 }
 
